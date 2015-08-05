@@ -13,13 +13,17 @@ Then someone come up with the idea that you can handle different requests using 
 Now we now that using a single servlet is a good idea we must solve the next problem, and since this is a common problem in every web java system we will take advantage of a common solution: the front controller pattern. I will not explain the pattern ( but I can give you some interesting references at the end ) but  the main idea is to take all the requests using a simple controller, send them to a dispatcher which can classify the request and tell the correct helper to solve this request.
 
 First thing we need is this simple controller, in this case we will use the servlet as our controller.
-When someone makes a request, the servlet will redirect both doGet and doPost methods to a method called __listen__ which only task is to obtain the last part of URL and send it to the __dispatcher__, the dispatcher must identify if there's a helper that can solve that request and will delegate the task or if that request name is unknown maybe you can raise an exception or send an error 404.
+When someone makes a request, the servlet will redirect both doGet and doPost methods to a method called __listen__ which only task is to obtain the last part of URL and send it to the __dispatcher__, the dispatcher must identify if there's a helper that can solve that request and will delegate the task or if that request name is unknown then an exception or error is raised.
 
 My idea of how to implement all of this is on the classes __com.seifernet.firegoblin.servlet.DispatcherServlet__, __com.seifernet.firegoblin.servlet.ContextServlet__ and __com.seifernet.firegoblin.dispatcher.ContextDispatcher__.
 
+__The wiki page and the code in general is open to comments an recommendations, you can change the information, make orthographic or syntax corrections, or fork the repo and make pull requests.__ 
 
 References:
 
 [http://www.oracle.com/technetwork/java/frontcontroller-135648.html](http://www.oracle.com/technetwork/java/frontcontroller-135648.html)
 
 [https://en.wikipedia.org/wiki/Front_Controller_pattern](https://en.wikipedia.org/wiki/Front_Controller_pattern)
+
+Contact:
+seifer.ch@gmail.com
