@@ -36,7 +36,8 @@ public class Dispatcher implements ContextDispatcher{
 	private static final String ERROR_404_ACTION = "/error404";
 	private static final String ERROR_500_ACTION = "/error500";
 	
-	//Constructor set by default to the most used response type, check available response types
+	//Constructor set by default to the most used 
+	//response type, check available response types
 	public Dispatcher(  ){
 		responseType = ContextServlet.HTTP_RESPONSE;
 	}
@@ -44,9 +45,11 @@ public class Dispatcher implements ContextDispatcher{
 	//Dispatcher implementation
 	@Override
 	public String dispatchAction( HttpServletRequest request, HttpServletResponse response, String action ) {
-		
+		//This switch search over the valid URL definitions and
+		//send the job to specialized helpers
 		switch( action ){
 			case INDEX_ACTION:
+				//You should implement here the helper method to solve the index task
 				break;
 			case ERROR_500_ACTION:
 				break;
@@ -56,6 +59,9 @@ public class Dispatcher implements ContextDispatcher{
 		return "";
 	}
 
+	//This method is necessary on the framework, it cant return
+	//a fixed value but I recommend using an attribute, valid response types are defined on
+	//ContextServlet class
 	@Override
 	public int getResponseType() {
 		return responseType;
