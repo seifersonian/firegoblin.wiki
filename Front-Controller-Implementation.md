@@ -1,6 +1,6 @@
-#Front Controller Implementation
+# Front Controller Implementation
 
-###Servlets
+### Servlets
 An important topic speaking of java MVC framework implementations is how to handle your servlets, because of they are the first layer of interaction you can control in your application.
 
 In the stone age there was a common way to control access to different areas in your application: creating a servlet for every action you perform, but that was not a very good idea for many reasons. Starting with the problem that you have to repeat the code for handling the servlet call. Most of the time for example you don't care about if you want to use doPost or doGet method, you commonly send both to a single method.
