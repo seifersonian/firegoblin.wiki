@@ -1,5 +1,3 @@
-# Front Controller Implementation
-
 ### Servlets
 An important topic speaking of java MVC framework implementations is how to handle your servlets, because of they are the first layer of interaction you can control in your application.
 
